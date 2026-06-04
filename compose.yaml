@@ -1,0 +1,17 @@
+services:
+  db:
+    container_name: devcontainer-sandbox-db
+    image: mysql:8.4.9-oraclelinux9
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: test
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    networks:
+      - default
+    ports:
+      - "3306:3306"
+
+networks:
+  default:
+    name: devcontainer-sandbox-network-default

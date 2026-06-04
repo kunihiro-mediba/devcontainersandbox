@@ -1,0 +1,47 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/debian
+{
+    "name": "devcontainer",
+    "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+    // Features to add to the dev container. More info: https://containers.dev/features.
+    "features": {
+        "ghcr.io/devcontainers/features/copilot-cli:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {},
+        "ghcr.io/devcontainers/features/go:1": {
+            "version": "1.26"
+        },
+        "ghcr.io/devcontainers/features/node:2": {
+            "version": "24",
+            "npmVersion": "latest"
+        },
+        "ghcr.io/devcontainers/features/python:1": {},
+        "ghcr.io/devcontainers/features/docker-in-docker:3": {}
+    },
+    // Use 'forwardPorts' to make a list of ports inside the container available locally.
+    // "forwardPorts": [],
+    // Configure tool-specific properties.
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "bruno-api-client.bruno",
+                "dprint.dprint-vscode",
+                "editorconfig.editorconfig",
+                "github.copilot-chat",
+                "mermaidchart.vscode-mermaid-chart",
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-vscode-remote.remote-containers",
+                "ms-vscode-remote.remote-development",
+                "ms-vscode-remote.vscode-remote-extensionpack"
+            ]
+        }
+    },
+    // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+    "remoteUser": "root",
+    // "workspaceFolder": "/workspaces",
+    "mounts": [
+        "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+    ],
+
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ripgrep"
+}
